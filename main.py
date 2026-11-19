@@ -20,7 +20,8 @@ author_id: зовнішній ключ (ForeignKey("users.id"), обов'язк�
 support_id: зовнішній ключ (ForeignKey("users.id"), nullable=True) — хто взяв тікет у роботу.
 Зв'язки (relationship): author, support та resolution (зв'язок 1:1 до Resolution, uselist=False).
 
-Resolution (resolutions) — фінальний звіт про вирішення проблеми:id: первинний ключ (int).
+Resolution (resolutions) — фінальний звіт про вирішення проблеми:
+id: первинний ключ (int).
 solution_text: текст рішення (рядок до 1000 символів).
 created_at: дата закриття (datetime, за замовчуванням datetime.now).
 ticket_id: зовнішній ключ (ForeignKey("tickets.id"), unique=True, обов'язковий).

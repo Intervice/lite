@@ -15,7 +15,13 @@ def get_db():
     finally:
         db.close()
         
-def init_models():
+def init_db():
     from app import models
     
     Base.metadata.create_all()
+    
+def fill_db_test():
+    init_db()
+    # db = next(get_db())
+    # user.
+    # db.add()
