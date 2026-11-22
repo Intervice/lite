@@ -8,7 +8,7 @@ import enum
 class TicketStatus(str, enum.Enum):
     OPEN = "open"
     IN_PROGRESS = "in_progress"
-    CLOSED = "CLOSED"
+    CLOSED = "closed"
 
 class Ticket(Base):
     __tablename__ = "tickets"

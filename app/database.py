@@ -16,9 +16,9 @@ def get_db():
         db.close()
         
 def init_db():
-    from app import models
+    from app.models import user, ticket, resolution 
     
-    Base.metadata.create_all()
+    Base.metadata.create_all(bind=engine)
     
 def fill_db_test():
     init_db()

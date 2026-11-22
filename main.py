@@ -1,3 +1,21 @@
+from fastapi import FastAPI, Depends, Request, status, Form, File, UploadFile
+from fastapi.responses import RedirectResponse, HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.templating import Jinja2Templates
+from sqlalchemy.orm import Session
+
+from app.routers import ticket
+from app.database import init_db
+
+init_db()
+app = FastAPI()
+
+app.include_router(ticket.router)
+
+@app.get("/health")
+def health_check():
+    return {"message": "main router"}
 
 
 """
@@ -32,27 +50,33 @@ ticket.(Примітка: для старту можеш додати 2 тест
 
 Крок 2. HTML-шаблони (3 базові сторінки у папці templates/)
 Створи максимально прості HTML-шаблони без зайвих стилів (чистий HTML або базовий Bootstrap):
+
 index.html (Головна сторінка — список усіх тікетів):
 Виводить список усіх звернень циклом {% for ticket in tickets %} (тема, статус, автор, призначений спеціаліст).
 Кнопка/посилання «Створити нове звернення» (/tickets/create).
 Посилання на сторінку кожного тікета (/tickets/{{ ticket.id }}).
-create_ticket.html (Форма створення звернення):
-<form action="/tickets/create" method="post">Поле subject (<input type="text" name="subject" required>).
 
+create_ticket.html (Форма створення звернення):
+<form action="/tickets/create" method="post">
+Поле subject (<input type="text" name="subject" required>).
 Поле description (<textarea name="description" required></textarea>).
 Вибір автора <select name="author_id"> (або приховане поле з ID тестового клієнта).
+
 ticket_detail.html (Сторінка одного тікета та дії з ним):
 Відображає повний опис тікета, його поточний статус і відповідального спеціаліста.
 Блок дій (показується умовами {% if ... %}):
 
-Якщо ticket.status == "open": форма з кнопкою «Взяти в роботу» (POST /tickets/{{ ticket.id }}/assign), 
+Якщо ticket.status == "open": форма з кнопкою «Взяти в роботу» 
+(POST /tickets/{{ ticket.id }}/assign), 
 яка передає support_id.
 
-Якщо ticket.status == "in_progress": форма закриття тікета (POST /tickets/{{ ticket.id }}/close) 
+Якщо ticket.status == "in_progress": форма закриття тікета 
+(POST /tickets/{{ ticket.id }}/close) 
 з полем <textarea name="solution_text"> та кнопкою «Закрити тікет».
 
 Якщо ticket.status == "closed" і є ticket.resolution: виводить блок із фінальним 
 звітом {{ ticket.resolution.solution_text }} та датою закриття.
+
 
 Крок 3. Маршрути FastAPI (Jinja2Templates + RedirectResponse)
 Реалізуй 5 простих маршрутів із використанням RedirectResponse(..., status_code=303) 

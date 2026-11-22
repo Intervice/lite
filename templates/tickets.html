@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %} {{ title }} {% endblock %}
+
+{% block content %}
+<div class="container">
+    <a href="/ticket/create">Create new ticket</a>
+    
+        {% for ticket in tickets %}
+        <div class="ticket">
+            <h3>{{ ticket.subject }} </h3>
+            <p>Status: <span> {{ ticket.status }}</span> </p>
+            {{ ticket.author.username }}
+            
+            <!-- <p>{{ ticket.description }}</p> --> 
+            <!-- {{ ticket.support.username }} -->
+            <a href="/tickets/{{ticket.id}}">Detail</a>
+        </div>
+        {% endfor %}
+
+    
+</div>
+{% endblock %}
