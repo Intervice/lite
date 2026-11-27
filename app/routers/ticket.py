@@ -5,38 +5,52 @@ from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 from typing import List
+
 from app.database import get_db
+from app.dependencies import get_current_user
 from app.models.ticket import Ticket, TicketStatus
-from schemas.ticket import TicketCreate, TicketResponse, TicketUpdate, ValidationError
+from app.models.user import User
+from app.schemas.ticket import TicketCreate, TicketResponse, TicketUpdate, ValidationError
+from app.routers import templates
 
 router = APIRouter(prefix="/tickets", tags=["ticket"])
-templates = Jinja2Templates(directory="templates")
 
 @router.get("/health")
 async def ticket_health_check():
     return {"message": "ticket router"}
 
 @router.get("/")
-async def tickets(request: Request, db: Session = Depends(get_db)):
+async def tickets(request: Request, 
+                  db: Session = Depends(get_db),
+                  current_user: User = Depends(get_current_user)):
     all_tickets = db.scalars(select(Ticket).where(Ticket.status == TicketStatus.OPEN)).all()
     return templates.TemplateResponse(
         request=request,
         name="tickets.html",
         context={
+            "current_user": current_user,
             "title": "Open tickets",
             "tickets": all_tickets
         }
     )
 @router.get("/create")
-async def create_ticket(request: Request):
+async def create_ticket(
+    request: Request, 
+    current_user: User = Depends(get_current_user),
+    ):
     return templates.TemplateResponse(
         request=request,
-        name="create_ticket.html"
+        name="create_ticket.html",
+        context={
+            "current_user": current_user
+        }
         )
 
 @router.post("/create")
 async def create_ticket(
-    request: Request, db: Session = Depends(get_db),
+    request: Request, 
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
     subject: str = Form(...),
     description: str = Form(...),
     author_id: str = Form(...)

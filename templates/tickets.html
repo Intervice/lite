@@ -3,8 +3,9 @@
 
 {% block content %}
 <div class="container">
-    <a href="/ticket/create">Create new ticket</a>
+    <a href="/tickets/create">Create new ticket</a>
     
+   
         {% for ticket in tickets %}
         <div class="ticket">
             <h3>{{ ticket.subject }} </h3>
@@ -16,6 +17,7 @@
             <a href="/tickets/{{ticket.id}}">Detail</a>
         </div>
         {% endfor %}
+
 
     
 </div>

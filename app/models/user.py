@@ -9,7 +9,7 @@ class User(Base):
     
     id: Mapped[int] = mapped_column(primary_key=True)
     username: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
-    hashed_passoword: Mapped[str] = mapped_column(String(255), unique=False, nullable=False)
+    hashed_password: Mapped[str] = mapped_column(String(255), unique=False, nullable=False)
     is_support: Mapped[bool] = mapped_column(Boolean, default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
     

@@ -7,6 +7,20 @@
     <title>{% block title %} Service {% endblock %}</title>
 </head>
 <body>
+    <header>
+        <a href="/user/register">Register</a>
+        <a href="/user/login">Login</a>
+        <form action="/user/logout" method="POST">
+            <button type="submit">Log out</button>
+        </form>
+    </header>
+    {% if error %}
+        <h3>Error: {{error}}</h3>
+    {% endif %}
+    {% if notification %}
+        <h3>Notification: {{notification}}</h3>
+    {% endif %}
+    <br>
     {% block content %}
     <h1>Something went wrong...</h1>
     {% endblock %}

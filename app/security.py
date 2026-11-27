@@ -14,7 +14,7 @@ def check_password(raw_password, hashed_password):
     return bcrypt.checkpw(raw_password.encode('utf-8'), hashed_password.encode('utf-8'))
 
 def create_token(user_id: int):
-    now = datetime.now()
+    now = datetime.now(timezone.utc)
     payload = {
         "sub": str(user_id),
         "iat": now,

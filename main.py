@@ -1,22 +1,49 @@
-from fastapi import FastAPI, Depends, Request, status, Form, File, UploadFile
-from fastapi.responses import RedirectResponse, HTMLResponse
+from fastapi import FastAPI, Depends, Request, status, Form, File, UploadFile, Request, HTTPException
+from fastapi.responses import RedirectResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
+from urllib.parse import quote
 
-from app.routers import ticket
+from app.routers import ticket, user, templates
 from app.database import init_db
 
 init_db()
 app = FastAPI()
 
 app.include_router(ticket.router)
+app.include_router(user.router)
+
+@app.exception_handler(HTTPException)
+async def handle_http_exception(request: Request, exc: HTTPException):
+    if exc.status_code == 401:
+        error = quote(str(exc.detail))
+        response = RedirectResponse(f"/user/login?error={error}", status_code=303)
+        response.delete_cookie("access_token")
+        return response
+    elif exc.status_code == 403:
+        return templates.TemplateResponse(
+            request=request,
+            name="403.html"
+        )
+    return JSONResponse(
+        content={
+            "detail": exc.detail,
+        },
+        status_code=exc.status_code
+    )
 
 @app.get("/health")
-def health_check():
+async def health_check():
     return {"message": "main router"}
 
+@app.get("/")
+async def main_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="main.html"
+    )
 
 """
 Крок 1. Моделі бази даних (3 таблиці)
