@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %} User panel {% endblock %}
+
+{% block content %}
+<div class="user-container">
+    {% for user in users %}
+    <div class="user-block">
+        <h3>{{ user.username }} <small>Created at: {{ user.created_at }}</small></h3>
+        <form action="/user/control/{{user.id}}" method="POST">
+            <select name="user_role" id="">
+                <option value="client" {% if user.role.value == "client" %}selected{% endif %}>
+                    Client
+                </option>
+                <option value="master" {% if user.role.value == "master" %}selected{% endif %}>
+                    Master
+                </option>
+
+            </select>
+            <button type="submit">Save</button>
+        </form>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

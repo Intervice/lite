@@ -5,7 +5,7 @@
 <div class="container">
     <a href="/tickets/create">Create new ticket</a>
     
-   
+    {% if current_user.role != "client" %}
         {% for ticket in tickets %}
         <div class="ticket">
             <h3>{{ ticket.subject }} </h3>
@@ -17,7 +17,7 @@
             <a href="/tickets/{{ticket.id}}">Detail</a>
         </div>
         {% endfor %}
-
+    {% endif %}
 
     
 </div>

@@ -1,13 +1,15 @@
-from fastapi import APIRouter, Depends, Form, Request, Query
+from fastapi import APIRouter, Depends, Form, Request, Query, Path
 from fastapi.responses import HTMLResponse, RedirectResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from urllib.parse import urlencode, quote
 
 from app.database import get_db
-from app.models.user import User 
+from app.models.user import User, UserRole 
 from app.security import hash_password, check_password, create_token, decode_token
 from app.routers import templates
+from app.dependencies import (get_current_user, user_require, admin_require, 
+                              master_require, guest_require)
 
 router = APIRouter(prefix="/user", tags=["user"])
 
@@ -16,6 +18,7 @@ async def register_get(
     request: Request,
     error: str | None = Query(None),
     notification: str | None = Query(None),
+    current_user: User = Depends(guest_require),
     ):
     return templates.TemplateResponse(
         request=request,
@@ -43,13 +46,16 @@ async def register_user(
     new_user = User(username=username, hashed_password=hash_password(password))
     db.add(new_user)
     db.commit()
-    return RedirectResponse("/user/login", status_code=303)
+    params = urlencode({"notification": "Account created. Log in"})
+    response = RedirectResponse(f"/user/login?{params}", status_code=303)
+    return response
 
 @router.get("/login")
 async def login_get(
     request: Request,
     error: str | None = Query(None),
     notification: str | None = Query(None),
+    current_user: User = Depends(guest_require),
     ):
     return templates.TemplateResponse(
         request=request,
@@ -87,9 +93,49 @@ async def login_user(
     return response
 
 @router.post("/logout")
-async def logout_user():
+async def logout_user(
+    current_user: User = Depends(get_current_user),
+    ):
     params = urlencode({"notification": "Successfully logged out"})
     response = RedirectResponse(f"/user/login?{params}", status_code=303)
     response.delete_cookie(key="access_token")
     return response
+
+@router.get("/control")
+async def user_admin_panel(
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(admin_require)
+    ):
+    users = db.scalars(select(User).where(User.role != UserRole.ADMIN)).all()
+    return templates.TemplateResponse(
+        request=request,
+        name="user_control_panel.html",
+        context={
+            "users": users,
+            "current_user": current_user
+        }
+    )
+
+@router.post("/control/{user_id}")
+async def user_admin_panel_change(
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(admin_require),
+    user_id: int = Path(...),
+    user_role: UserRole = Form(...)
+    ):
+    if current_user.id == user_id:
+        params = urlencode({"error": "Cant change admin role"})
+        return RedirectResponse(url=f"/user/control?{params}", status_code=303)
+    
+    user = db.get(User, user_id)
+    if not user:
+        params = urlencode({"error": "User not found"})
+    else:
+        user.role = user_role
+        db.commit()
+        params = urlencode({"notification": "Changes saved"})
+    
+    return RedirectResponse(url=f"/user/control?{params}", status_code=303)
 

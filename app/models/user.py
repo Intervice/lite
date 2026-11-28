@@ -1,8 +1,14 @@
 # app.models.user
 from datetime import datetime, timezone
-from sqlalchemy import DateTime, ForeignKey, String, Boolean
+from sqlalchemy import DateTime, ForeignKey, String, Boolean, Enum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database import Base
+import enum
+
+class UserRole(str, enum.Enum):
+    CLIENT = "client"
+    MASTER = "master"
+    ADMIN = "admin"
 
 class User(Base):
     __tablename__ = "users"
@@ -10,7 +16,7 @@ class User(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     username: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
     hashed_password: Mapped[str] = mapped_column(String(255), unique=False, nullable=False)
-    is_support: Mapped[bool] = mapped_column(Boolean, default=False)
+    role: Mapped[UserRole] = mapped_column(Enum(UserRole), default=UserRole.CLIENT)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
     
     created_tickets: Mapped[list["Ticket"]] = relationship("Ticket", foreign_keys="Ticket.author_id", back_populates="author")  # type: ignore

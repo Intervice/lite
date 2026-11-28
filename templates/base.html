@@ -8,11 +8,21 @@
 </head>
 <body>
     <header>
+        <a href="/">Main</a>
+        {% if not current_user %}
         <a href="/user/register">Register</a>
         <a href="/user/login">Login</a>
+        {% endif %}
+        {% if current_user and current_user.role == "admin" %}
+        <a href="/user/control">User control</a>
+        {% endif %}
+        {% if current_user %}
+        <a href="/tickets/">Tickets</a>
         <form action="/user/logout" method="POST">
             <button type="submit">Log out</button>
         </form>
+        {% endif %}
+        
     </header>
     {% if error %}
         <h3>Error: {{error}}</h3>

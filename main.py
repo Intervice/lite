@@ -7,9 +7,26 @@ from sqlalchemy.orm import Session
 from urllib.parse import quote
 
 from app.routers import ticket, user, templates
-from app.database import init_db
+from app.database import init_db, SessionLocal, select
+from app.security import hash_password
+from app.models.user import User, UserRole
+from app.dependencies import get_any_user
 
 init_db()
+
+def create_default_admin():
+    with SessionLocal() as db:
+        existing_admin = db.scalar(select(User).where(User.username == "admin"))
+        if not existing_admin:
+            admin = User(
+                username="admin",
+                hashed_password=hash_password("admin123"),
+                role=UserRole.ADMIN,
+            )
+            db.add(admin)
+            db.commit()
+create_default_admin()
+
 app = FastAPI()
 
 app.include_router(ticket.router)
@@ -39,10 +56,15 @@ async def health_check():
     return {"message": "main router"}
 
 @app.get("/")
-async def main_page(request: Request):
+async def main_page(
+    request: Request,
+    current_user: User | None = Depends(get_any_user)):
     return templates.TemplateResponse(
         request=request,
-        name="main.html"
+        name="main.html",
+        context={
+            "current_user": current_user
+        }
     )
 
 """

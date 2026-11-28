@@ -2,7 +2,7 @@ from datetime import datetime, timedelta, timezone
 import bcrypt
 import jwt
 
-SECRET_KEY = "secret_key123123123"
+SECRET_KEY = "secret_key123123123asd23eawda23edwdsq34a5%#$#5$Rsefdssa"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE = 60
 

@@ -7,7 +7,7 @@ from sqlalchemy import select
 from typing import List
 
 from app.database import get_db
-from app.dependencies import get_current_user
+from app.dependencies import get_current_user, master_require, user_require
 from app.models.ticket import Ticket, TicketStatus
 from app.models.user import User
 from app.schemas.ticket import TicketCreate, TicketResponse, TicketUpdate, ValidationError
@@ -36,7 +36,7 @@ async def tickets(request: Request,
 @router.get("/create")
 async def create_ticket(
     request: Request, 
-    current_user: User = Depends(get_current_user),
+    current_user: User = Depends(user_require),
     ):
     return templates.TemplateResponse(
         request=request,
@@ -50,7 +50,7 @@ async def create_ticket(
 async def create_ticket(
     request: Request, 
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
+    current_user: User = Depends(user_require),
     subject: str = Form(...),
     description: str = Form(...),
     author_id: str = Form(...)
