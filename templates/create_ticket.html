@@ -4,8 +4,11 @@
 {% block content %} 
 
 <form action="/tickets/create" method="POST">
-    <input type="text" name="subject" required>
-    <input type="text" name="description" required>
+    <h1 style="width:100%; margin:0 0 4px;">New repair request</h1>
+    <label for="subject">Equipment / problem</label>
+    <input id="subject" type="text" name="subject" placeholder="For example: laptop does not start" required>
+    <label for="description">Description</label>
+    <textarea id="description" name="description" placeholder="Describe the symptoms and any work already done" required></textarea>
     <input type="hidden" name="author_id" value="{{current_user.id}}">
     <button type="submit">Create</button>
 </form>

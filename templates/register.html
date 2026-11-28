@@ -5,8 +5,11 @@
 {% block content %}
 
 <form action="/user/register" method="POST">
-    <input type="text" name="username" required>
-    <input type="password" name="password" required>
+    <h1 style="width:100%; margin:0 0 4px;">Create account</h1>
+    <label for="username">Username</label>
+    <input id="username" type="text" name="username" placeholder="Choose a username" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" name="password" placeholder="Choose a password" required>
     <button type="submit">Register</button>
 </form>
 

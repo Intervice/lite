@@ -6,6 +6,354 @@
     
     <title>{% block title %} Service {% endblock %}</title>
     <style>
+        :root {
+            --dark: #102020;
+            --green: #2D4C4F;
+            --accent: #78B4B7;
+            --light: #D9E9E9;
+            --red: #83241E;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--dark);
+            background:
+                radial-gradient(circle at 90% 10%, rgba(120, 180, 183, 0.24), transparent 24rem),
+                linear-gradient(135deg, #edf5f5 0%, var(--light) 100%);
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        header {
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px clamp(20px, 5vw, 72px);
+            background: rgba(29, 57, 57, 0.97);
+            border-bottom: 4px solid var(--accent);
+            box-shadow: 0 8px 24px rgba(16, 32, 32, 0.14);
+        }
+
+        header a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 10px 14px;
+            border-radius: 8px;
+            transition: 0.2s ease;
+        }
+
+        header a:first-child {
+            margin-right: auto;
+            font-size: 1.12rem;
+            letter-spacing: 0.3px;
+        }
+
+        header a:hover {
+            background: var(--green);
+            color: var(--light);
+        }
+
+        header form {
+            margin: 0;
+        }
+
+        header form button {
+            margin: 0;
+            background: transparent;
+            color: #ffffff;
+            border: 1px solid rgba(217, 233, 233, 0.55);
+            padding: 9px 14px;
+        }
+
+        header form button:hover {
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+        main,
+        body > .container,
+        body > .user-container,
+        body > form,
+        body > h1,
+        body > h3,
+        body > a {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .page-content {
+            flex: 1;
+            width: 100%;
+            min-height: calc(100vh - 72px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 44px 20px;
+        }
+
+        body > h1,
+        body > h3,
+        body > a {
+            width: min(1100px, calc(100% - 40px));
+        }
+
+        body > h1 {
+            margin-top: 64px;
+        }
+
+        body > h1:first-of-type {
+            padding: 28px;
+            background: rgba(255, 255, 255, 0.82);
+            border-left: 6px solid var(--accent);
+            border-radius: 14px;
+            box-shadow: 0 12px 30px rgba(16, 32, 32, 0.10);
+        }
+
+        body > h3 {
+            color: var(--red);
+        }
+
+        body > h3.notification {
+            color: var(--green);
+            background: #ffffff;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent);
+        }
+
+        .container,
+        .user-container,
+        body > form,
+        .page-content > form,
+        body > h1,
+        body > h3,
+        body > a,
+        body > p {
+            width: min(1100px, calc(100% - 40px));
+        }
+
+        .container,
+        .user-container,
+        body > form,
+        .page-content > form {
+            margin: 44px auto;
+        }
+
+        body > form,
+        .page-content > form {
+            display: grid;
+            gap: 14px;
+            max-width: 480px;
+            padding: 32px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(45, 76, 79, 0.12);
+            border-radius: 16px;
+            box-shadow: 0 18px 45px rgba(16, 32, 32, 0.12);
+        }
+
+        body > form h1,
+        .page-content > form h1 {
+            text-align: center;
+        }
+
+        body > form label,
+        .page-content > form label {
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        body > a {
+            display: inline-block;
+        }
+
+        form:not(header form) {
+            margin: 0;
+        }
+
+        body > form {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .page-content > form {
+            width: 100%;
+            margin: 0;
+        }
+
+        .container > a,
+        .container + a,
+        body > a,
+        .ticket a,
+        .ticket-detail a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            background: var(--green);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 9px;
+            padding: 10px 16px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            min-height: 46px;
+            margin: 0;
+            padding: 11px 13px;
+            color: var(--dark);
+            background: #ffffff;
+            border: 1px solid #a9c4c5;
+            border-radius: 9px;
+            font: inherit;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(120, 180, 183, 0.20);
+        }
+
+        button {
+            min-height: 44px;
+            border: none;
+            border-radius: 9px;
+            padding: 10px 18px;
+            background: var(--red);
+            color: #ffffff;
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        button:hover {
+            filter: brightness(1.12);
+            transform: translateY(-1px);
+        }
+
+        .ticket,
+        .user-block,
+        body > p,
+        body > h3 {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(45, 76, 79, 0.10);
+            border-radius: 14px;
+            box-shadow: 0 10px 28px rgba(16, 32, 32, 0.08);
+        }
+
+        .ticket,
+        .user-block {
+            margin: 16px 0;
+            padding: 22px;
+        }
+
+        .ticket h3,
+        .user-block h3 {
+            margin: 0 0 10px;
+            color: var(--dark);
+        }
+
+        .ticket h3 small,
+        .user-block h3 small {
+            color: var(--green);
+            font-weight: 500;
+        }
+
+        .ticket p span {
+            display: inline-block;
+            padding: 5px 10px;
+            color: var(--dark);
+            background: var(--light);
+            border-radius: 999px;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+        }
+
+        .user-block form {
+            display: grid;
+            grid-template-columns: minmax(160px, 1fr) auto;
+            gap: 12px;
+            max-width: 500px;
+        }
+
+        body > h1 + form,
+        body > h1 + h3,
+        body > h1 + p,
+        body > h1 + div {
+            margin-top: 18px;
+        }
+
+        body > p {
+            padding: 18px;
+        }
+
+        @media (max-width: 720px) {
+            header {
+                flex-wrap: wrap;
+                padding: 10px 16px;
+            }
+
+            header a:first-child {
+                width: 100%;
+                margin: 0 0 4px;
+            }
+
+            header a,
+            header form button {
+                flex: 1 1 auto;
+                text-align: center;
+            }
+
+            .container,
+            .user-container,
+            body > form,
+            .page-content > form,
+            body > h1,
+            body > h3,
+            body > a,
+            body > p {
+                width: min(100% - 24px, 1100px);
+            }
+
+            body > form,
+            .page-content > form,
+            body > h1 {
+                margin-top: 24px;
+            }
+
+            .page-content {
+                min-height: calc(100vh - 120px);
+                padding: 24px 12px;
+            }
+
+            .user-block form {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
@@ -32,10 +380,11 @@
     {% if notification %}
         <h3 class="notification">{{notification}}</h3>
     {% endif %}
-    <br>
-    {% block content %}
-    <h1>Something went wrong...</h1>
-    {% endblock %}
+    <main class="page-content">
+        {% block content %}
+        <h1>Something went wrong...</h1>
+        {% endblock %}
+    </main>
 </body>
 </html>
 

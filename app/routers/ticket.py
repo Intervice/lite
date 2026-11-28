@@ -132,7 +132,7 @@ async def ticket_assign(
     # return {"messag": "ok"}
     return RedirectResponse(url="/tickets/in_progress", status_code=303)
 
-@router.post("/ticket/{ticket_id}/close")
+@router.post("/{ticket_id}/close")
 async def finish_ticket(
     request: Request,
     db: Session = Depends(get_db),
@@ -140,8 +140,13 @@ async def finish_ticket(
     solution_text: str = Form(...),
     ticket_id: int = Path(...)
 ):
+    ticket = db.get(Ticket, ticket_id)
+    if not ticket:
+        params = urlencode({"error": "Something went wrong..."})
+        return RedirectResponse(url=f"/tickets/in_progress?{params}", status_code=303)
     resolution = Resolution(solution_text=solution_text, ticket_id=ticket_id)
     db.add(resolution)
+    ticket.status = TicketStatus.CLOSED
     db.commit()
     params = urlencode({"notification": "Ticket finished!"})
     return RedirectResponse(url=f"/tickets/is_progress?{params}", status_code=303)

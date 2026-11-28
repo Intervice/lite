@@ -2,34 +2,40 @@
 {% block title %} {{ticket.subject}} {% endblock %}
 {% block content %} 
     {% if ticket %}
-    
+    <div class="container ticket-detail">
+        <article class="ticket">
+            <p style="width:auto; padding:0; margin:0 0 10px; box-shadow:none; border:none; background:transparent; color:#83241E; font-weight:800; text-transform:uppercase;">Repair request</p>
+            <h1 style="width:auto; margin:0 0 8px;">{{ticket.subject}}</h1>
+            <h3 style="width:auto; margin:0 0 18px; padding:0; box-shadow:none; border:none; background:transparent;">Status: {{ticket.status}}</h3>
+            <p style="width:auto; line-height:1.7;">{{ticket.description}}</p>
 
-    <h1>{{ticket.subject}}</h1>
-    <h3>Author: {{ticket.status}}</h3>
-    <p>{{ticket.description}}</p>
-
-    {% if ticket.status == "closed" %}
-        <h3>Master: {{ticket.author.username}}</h3>
-        {% if ticket.resolution %}
-        <p><span>Resolution:</span> <br>{{ticket.resolution.solution_text}} </p>
-        <p>Created at: {{ticket.resolution.created_at}}</p>
+        {% if ticket.status == "closed" %}
+            <h3 style="width:auto;">Master: {{ticket.support.username if ticket.support else "Not assigned"}}</h3>
+            {% if ticket.resolution %}
+            <p><strong>Resolution:</strong><br>{{ticket.resolution.solution_text}}</p>
+            <p>Created at: {{ticket.resolution.created_at}}</p>
+            {% endif %}
+        {% elif ticket.status == "in_progress" %}
+            <h3 style="width:auto;">Master: {{ticket.support.username if ticket.support else "Not assigned"}}</h3>
+            <form action="/tickets/{{ticket.id}}/close" method="POST" style="width:100%; max-width:none; margin-top:18px; padding:20px;">
+                <label for="solution_text">Resolution report</label>
+                <textarea id="solution_text" name="solution_text" placeholder="Describe the repair and the result" required></textarea>
+                <button type="submit">Finish resolution</button>
+            </form>
+        {% elif ticket.status == "open" %}
+            <form action="/tickets/{{ticket.id}}/assign" method="POST" style="width:auto; margin-top:18px; padding:0; box-shadow:none; border:none; background:transparent;">
+                <button type="submit">Take to work</button>
+            </form>
+        {% else %}
+            <p>Status error</p>
         {% endif %}
-    {% elif ticket.status == "in_progress" %}
-        <h3>Master: {{ticket.author.username}}</h3>
-        <form action="/tickets/{{ticket.id}}/close" method="POST">
-            <textarea name="solution_text" required></textarea>
-            <button type="submit">Finish resolution</button>
-        </form>
-    {% elif ticket.status == "open" %}
-        <form action="/tickets/{{ticket.id}}/assign" method="POST">
-            <button type="submit">Take to work</button>
-        </form>
-    {% else %}
-        <p>Status error</p>
-    {% endif %}
+        </article>
+    </div>
 
     {% else %}
+    <div class="container">
         <h1>Error 404: ticket not found</h1>
+    </div>
     {% endif %}
 
 {% endblock %}
