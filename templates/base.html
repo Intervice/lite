@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <title>{% block title %} Service {% endblock %}</title>
+    <style>
+    </style>
 </head>
 <body>
     <header>
@@ -28,7 +30,7 @@
         <h3>Error: {{error}}</h3>
     {% endif %}
     {% if notification %}
-        <h3>Notification: {{notification}}</h3>
+        <h3 class="notification">{{notification}}</h3>
     {% endif %}
     <br>
     {% block content %}

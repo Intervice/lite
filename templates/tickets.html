@@ -1,24 +1,40 @@
 {% extends "base.html" %}
-{% block title %} {{ title }} {% endblock %}
+{% block title %} Open Tickets {% endblock %}
 
 {% block content %}
 <div class="container">
-    <a href="/tickets/create">Create new ticket</a>
     
     {% if current_user.role != "client" %}
+        <a href="/tickets/in_progress">My tickets</a>
         {% for ticket in tickets %}
         <div class="ticket">
-            <h3>{{ ticket.subject }} </h3>
+            <h3>{{ ticket.subject }}. <small>Author: {{ ticket.author.username }}</small></h3>
             <p>Status: <span> {{ ticket.status }}</span> </p>
-            {{ ticket.author.username }}
+            
             
             <!-- <p>{{ ticket.description }}</p> --> 
             <!-- {{ ticket.support.username }} -->
             <a href="/tickets/{{ticket.id}}">Detail</a>
         </div>
         {% endfor %}
+        {% if tickets_finished %}
+            <h2>Tickets finished: </h2><br>
+            {% for ticket in tickets_finished %}
+            <div class="ticket">
+                <h3>{{ ticket.subject }}. <small>Author: {{ ticket.author.username }}</small></h3>
+                <p>Status: <span> {{ ticket.status }}</span> </p>
+                
+                
+                <!-- <p>{{ ticket.description }}</p> --> 
+                <!-- {{ ticket.support.username }} -->
+                <a href="/tickets/{{ticket.id}}">Detail</a>
+            </div>
+            {% endfor %}
+        {% endif %}
+
+    {% else %}
+        <a href="/tickets/create">Create new ticket</a>
     {% endif %}
 
-    
 </div>
 {% endblock %}

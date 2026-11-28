@@ -5,11 +5,13 @@ from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 from typing import List
+from urllib.parse import urlencode
 
 from app.database import get_db
 from app.dependencies import get_current_user, master_require, user_require
 from app.models.ticket import Ticket, TicketStatus
 from app.models.user import User
+from app.models.resolution import Resolution
 from app.schemas.ticket import TicketCreate, TicketResponse, TicketUpdate, ValidationError
 from app.routers import templates
 
@@ -29,7 +31,6 @@ async def tickets(request: Request,
         name="tickets.html",
         context={
             "current_user": current_user,
-            "title": "Open tickets",
             "tickets": all_tickets
         }
     )
@@ -70,18 +71,77 @@ async def create_ticket(
     
     return RedirectResponse(url="/tickets/", status_code=303)
 
+@router.get("/in_progress")
+async def master_tickets(
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(master_require)
+):
+    tickets = db.scalars(select(Ticket).where(
+        Ticket.support_id == current_user.id,
+        Ticket.status == TicketStatus.IN_PROGRESS
+        )).all()
+    tickets_finished = db.scalars(select(Ticket).where(
+            Ticket.support_id == current_user.id,
+            Ticket.status == TicketStatus.CLOSED
+            )).all()
+    return templates.TemplateResponse(
+        request=request,
+        name="tickets.html",
+        context={
+            "tickets": tickets,
+            "tickets_finished": tickets_finished,
+            "current_user": current_user
+        }
+    )
+
 @router.get("/{ticket_id}")
 async def ticket_detail(
     request: Request, 
     db: Session = Depends(get_db),
+    current_user: User = Depends(master_require),
     ticket_id: int = Path(...)
     ):
     ticket = db.get(Ticket, ticket_id)
     return templates.TemplateResponse(
         request=request,
         name="ticket_detail.html",
-        context={"ticket": ticket}
+        context={
+            "ticket": ticket, 
+            "current_user": current_user
+            }
     )
     
-# @router.post("/ticket/{ticket_id}/assign")
-# @router.post("/ticket/{ticket_id}/close")
+@router.post("/{ticket_id}/assign")
+async def ticket_assign(
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(master_require),
+    ticket_id: int = Path(...)
+):
+    ticket = db.get(Ticket, ticket_id)
+    if not ticket:
+        params = urlencode({"error": "Wrong ticket id"})
+        return RedirectResponse(url=f"/tickets/?{params}", status_code=303)
+    if ticket.status != TicketStatus.OPEN:
+        params = urlencode({"error": "Ticket already has master"})
+        return RedirectResponse(url=f"/tickets/?{params}", status_code=303)
+    ticket.support_id = current_user.id
+    ticket.status = TicketStatus.IN_PROGRESS
+    db.commit()
+    # return {"messag": "ok"}
+    return RedirectResponse(url="/tickets/in_progress", status_code=303)
+
+@router.post("/ticket/{ticket_id}/close")
+async def finish_ticket(
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(master_require),
+    solution_text: str = Form(...),
+    ticket_id: int = Path(...)
+):
+    resolution = Resolution(solution_text=solution_text, ticket_id=ticket_id)
+    db.add(resolution)
+    db.commit()
+    params = urlencode({"notification": "Ticket finished!"})
+    return RedirectResponse(url=f"/tickets/is_progress?{params}", status_code=303)
