@@ -6,6 +6,7 @@ from urllib.parse import urlencode, quote
 
 from app.database import get_db
 from app.models.user import User, UserRole 
+from app.models.ticket import Ticket, TicketStatus
 from app.security import hash_password, check_password, create_token, decode_token
 from app.routers import templates
 from app.dependencies import (get_current_user, user_require, admin_require, 
@@ -143,17 +144,36 @@ async def user_admin_panel_change(
     
     return RedirectResponse(url=f"/user/control?{params}", status_code=303)
 
-@router.get("/user/profile/")
+@router.get("/profile/")
 async def user_profile_page(
     request: Request,
     db: Session = Depends(get_db),
-    current_user: User = Depends(user_require)
+    current_user: User = Depends(get_current_user)
 ):
-        
+    active_tickets = db.scalars(
+        select(Ticket)
+        .where(
+            Ticket.author_id == current_user.id,
+            Ticket.status.in_([TicketStatus.OPEN, TicketStatus.IN_PROGRESS])
+        )
+        .order_by(Ticket.id.desc())
+    ).all()
+
+    finished_tickets = db.scalars(
+        select(Ticket)
+        .where(
+            Ticket.author_id == current_user.id,
+            Ticket.status == TicketStatus.CLOSED
+        )
+        .order_by(Ticket.id.desc())
+    ).all()
+
     return templates.TemplateResponse(
         request=request,
         name="user_profile.html",
         context={
-            "current_user": current_user
+            "current_user": current_user,
+            "active_tickets": active_tickets,
+            "finished_tickets": finished_tickets
         }
     )
