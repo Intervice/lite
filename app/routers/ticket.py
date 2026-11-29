@@ -1,5 +1,5 @@
 from fastapi import (APIRouter, Depends, HTTPException, status, Request, Form, 
-                     Header, Path)
+                     Header, Path, BackgroundTasks)
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
@@ -14,6 +14,7 @@ from app.models.user import User
 from app.models.resolution import Resolution
 from app.schemas.ticket import TicketCreate, TicketResponse, TicketUpdate, ValidationError
 from app.routers import templates
+from app.tg_service.telegram_notify import nofity_ticket_status_changes
 
 router = APIRouter(prefix="/tickets", tags=["ticket"])
 
@@ -36,7 +37,7 @@ async def tickets(request: Request,
     )
 @router.get("/create")
 async def create_ticket(
-    request: Request, 
+    request: Request,
     current_user: User = Depends(user_require),
     ):
     return templates.TemplateResponse(
@@ -114,6 +115,7 @@ async def ticket_detail(
     
 @router.post("/{ticket_id}/assign")
 async def ticket_assign(
+    background_tasks: BackgroundTasks,
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(master_require),
@@ -127,13 +129,25 @@ async def ticket_assign(
         params = urlencode({"error": "Ticket already has master"})
         return RedirectResponse(url=f"/tickets/?{params}", status_code=303)
     ticket.support_id = current_user.id
+    old_status = ticket.status.label
     ticket.status = TicketStatus.IN_PROGRESS
     db.commit()
-    # return {"messag": "ok"}
+    db.refresh(ticket)
+    if ticket.author.telegram_id:
+        background_tasks.add_task(
+            nofity_ticket_status_changes,
+            telegram_id=ticket.author.telegram_id,
+            ticket_id=ticket.id,
+            subject=ticket.subject,
+            old_status=old_status,
+            new_status=ticket.status.label,
+    )
+    
     return RedirectResponse(url="/tickets/in_progress", status_code=303)
 
 @router.post("/{ticket_id}/close")
 async def finish_ticket(
+    background_tasks: BackgroundTasks,
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(master_require),
@@ -146,7 +160,20 @@ async def finish_ticket(
         return RedirectResponse(url=f"/tickets/in_progress?{params}", status_code=303)
     resolution = Resolution(solution_text=solution_text, ticket_id=ticket_id)
     db.add(resolution)
+    old_status = ticket.status.label
     ticket.status = TicketStatus.CLOSED
     db.commit()
+    db.refresh(ticket)
+    
+    if ticket.author.telegram_id:
+        background_tasks.add_task(
+            nofity_ticket_status_changes,
+            telegram_id=ticket.author.telegram_id,
+            ticket_id=ticket.id,
+            subject=ticket.subject,
+            old_status=old_status,
+            new_status=ticket.status.label,
+        )
+    
     params = urlencode({"notification": "Ticket finished!"})
     return RedirectResponse(url=f"/tickets/is_progress?{params}", status_code=303)

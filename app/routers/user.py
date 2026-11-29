@@ -48,6 +48,9 @@ async def register_user(
     db.commit()
     params = urlencode({"notification": "Account created. Log in"})
     response = RedirectResponse(f"/user/login?{params}", status_code=303)
+    # /user/login
+    # /user/login?notification=Account created. Log in
+    # key=value&key2=value2
     return response
 
 @router.get("/login")
@@ -140,3 +143,17 @@ async def user_admin_panel_change(
     
     return RedirectResponse(url=f"/user/control?{params}", status_code=303)
 
+@router.get("/user/profile/")
+async def user_profile_page(
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(user_require)
+):
+        
+    return templates.TemplateResponse(
+        request=request,
+        name="user_profile.html",
+        context={
+            "current_user": current_user
+        }
+    )

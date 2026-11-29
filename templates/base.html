@@ -367,6 +367,9 @@
         <a href="/user/control">User control</a>
         {% endif %}
         {% if current_user %}
+        <a href="/user/profile/">Profile</a>
+        {% endif %}
+        {% if current_user %}
         <a href="/tickets/">Tickets</a>
         <form action="/user/logout" method="POST">
             <button type="submit">Log out</button>

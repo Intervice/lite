@@ -1,3 +1,4 @@
+import logging
 from fastapi import FastAPI, Depends, Request, status, Form, File, UploadFile, Request, HTTPException
 from fastapi.responses import RedirectResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -11,6 +12,15 @@ from app.database import init_db, SessionLocal, select
 from app.security import hash_password
 from app.models.user import User, UserRole
 from app.dependencies import get_any_user
+
+logging.basicConfig(
+        level=logging.INFO,
+        format='%(asctime)s - %(levelname)s | %(filename)s - %(message)s',
+        handlers=[
+            logging.FileHandler("project_logger.log", mode="a", encoding="utf-8"),
+            logging.StreamHandler()
+        ]
+    )
 
 init_db()
 

@@ -35,6 +35,19 @@
 
     {% else %}
         <a href="/tickets/create">Create new ticket</a>
+        {% for ticket in tickets %}
+        <div class="ticket">
+            <h3>{{ ticket.subject }}</h3>
+            <p>Status: <span>{{ ticket.status.value }}</span> </p>
+            {% if ticket.support_id %}
+                <h4>Master: {{ ticket.support_id }}</h4>
+            {% endif %}
+            
+            <!-- <p>{{ ticket.description }}</p> --> 
+            <!-- {{ ticket.support.username }} -->
+            <a href="/tickets/{{ticket.id}}">Detail</a>
+        </div>
+        {% endfor %}
     {% endif %}
 
 </div>
