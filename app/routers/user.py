@@ -138,7 +138,6 @@ async def user_admin_panel_change(
         params = urlencode({"error": "User not found"})
     else:
         user.role = user_role
-        user.upda
         db.commit()
         params = urlencode({"notification": "Changes saved"})
     

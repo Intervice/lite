@@ -39,6 +39,8 @@ create_default_admin()
 
 app = FastAPI()
 
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
 app.include_router(ticket.router)
 app.include_router(user.router)
 

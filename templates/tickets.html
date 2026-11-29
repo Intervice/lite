@@ -3,45 +3,23 @@
 
 {% block content %}
 <div class="container">
+
     <h1 style="width:auto; margin:0 0 20px;">Repair tickets</h1>
-    {% if current_user.role != "client" %}
-        <a href="/tickets/in_progress" style="margin-bottom:12px;">My tickets</a>
-        <a href="/tickets/" style="margin-bottom:12px;">All tickets</a>
-        {% for ticket in tickets %}
+    {% for ticket in tickets %}
+    <div class="ticket">
+        <h3>{{ ticket.subject }}. <small>Author: {{ ticket.author.username }}</small></h3>
+        <p>Status: <span> {{ ticket.status.value }}</span> </p>
+
+        <a href="/tickets/{{ticket.id}}">Detail</a>
+    </div>
+    {% endfor %}
+    {% if tickets_finished %}
+        <h2>Tickets finished: </h2><br>
+        {% for ticket in tickets_finished %}
         <div class="ticket">
             <h3>{{ ticket.subject }}. <small>Author: {{ ticket.author.username }}</small></h3>
-            <p>Status: <span> {{ ticket.status.value }}</span> </p>
+            <p>Status: <span> {{ ticket.status }}</span> </p>
             
-            
-            <!-- <p>{{ ticket.description }}</p> --> 
-            <!-- {{ ticket.support.username }} -->
-            <a href="/tickets/{{ticket.id}}">Detail</a>
-        </div>
-        {% endfor %}
-        {% if tickets_finished %}
-            <h2>Tickets finished: </h2><br>
-            {% for ticket in tickets_finished %}
-            <div class="ticket">
-                <h3>{{ ticket.subject }}. <small>Author: {{ ticket.author.username }}</small></h3>
-                <p>Status: <span> {{ ticket.status }}</span> </p>
-                
-                
-                <!-- <p>{{ ticket.description }}</p> --> 
-                <!-- {{ ticket.support.username }} -->
-                <a href="/tickets/{{ticket.id}}">Detail</a>
-            </div>
-            {% endfor %}
-        {% endif %}
-
-    {% else %}
-        <a href="/tickets/create">Create new ticket</a>
-        {% for ticket in tickets %}
-        <div class="ticket">
-            <h3>{{ ticket.subject }}</h3>
-            <p>Status: <span>{{ ticket.status.value }}</span> </p>
-            {% if ticket.support_id %}
-                <h4>Master: {{ ticket.support_id }}</h4>
-            {% endif %}
             
             <!-- <p>{{ ticket.description }}</p> --> 
             <!-- {{ ticket.support.username }} -->
@@ -49,6 +27,7 @@
         </div>
         {% endfor %}
     {% endif %}
+
 
 </div>
 {% endblock %}

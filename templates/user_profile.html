@@ -9,9 +9,12 @@
             <p class="profile-eyebrow">User profile</p>
             <h1 style="width:auto; margin:0 0 8px;">{{ current_user.username }}</h1>
         </div>
-        <div class="profile-details">
+        <!-- <div class="profile-details">
             <p><span>Member since</span><strong>{{ current_user.created_at.strftime("%d.%m.%Y") }}</strong></p>
-        </div>
+        </div> -->
+        <form class="profile-logout" action="/user/logout" method="POST">
+            <button type="submit">Log out</button>
+        </form>
     </section>
 
     <section class="orders-section">
@@ -24,16 +27,19 @@
             {% for ticket in active_tickets %}
             <article class="ticket order-card">
                 <div class="order-header">
-                    <h3>#{{ ticket.id }} {{ ticket.subject }}</h3>
-                    <span class="status status-{{ ticket.status.value }}">{{ ticket.status.value|replace("_", " ") }}</span>
+                    <h3>{{ ticket.subject }}</h3>
+                    <span class="status status-{{ ticket.status.value }}">{{ ticket.status.value|replace("_", " ") }} <small>ID: {{ ticket.id }}</small>  </span>
                 </div>
                 {% if ticket.description %}
                 <p class="order-description">{{ ticket.description }}</p>
                 {% endif %}
-                <p class="order-meta">
-                    <strong>Master:</strong>
-                    {{ ticket.support.username if ticket.support else "Not assigned" }}
-                </p>
+                <div class="order-footer">
+                    <p class="order-meta">
+                        <strong>Master:</strong>
+                        {{ ticket.support.username if ticket.support else "Not assigned" }}
+                    </p>
+                    <a class="detail-button" href="/tickets/{{ ticket.id }}">Detail</a>
+                </div>
             </article>
             {% endfor %}
         {% else %}
@@ -51,22 +57,19 @@
             {% for ticket in finished_tickets %}
             <article class="ticket order-card">
                 <div class="order-header">
-                    <h3>#{{ ticket.id }} {{ ticket.subject }}</h3>
+                    <h3>ID: {{ ticket.id }} {{ ticket.subject }}</h3>
                     <span class="status status-closed">closed</span>
                 </div>
                 {% if ticket.description %}
                 <p class="order-description">{{ ticket.description }}</p>
                 {% endif %}
-                <p class="order-meta">
-                    <strong>Master:</strong>
-                    {{ ticket.support.username if ticket.support else "Not assigned" }}
-                </p>
-                {% if ticket.resolution %}
-                <div class="resolution">
-                    <strong>Resolution:</strong>
-                    <p>{{ ticket.resolution.solution_text }}</p>
+                <div class="order-footer">
+                    <p class="order-meta">
+                        <strong>Master:</strong>
+                        {{ ticket.support.username if ticket.support else "Not assigned" }}
+                    </p>
+                    <a class="detail-button" href="/tickets/{{ ticket.id }}">Detail</a>
                 </div>
-                {% endif %}
             </article>
             {% endfor %}
         {% else %}
@@ -112,6 +115,11 @@
         display: grid;
         grid-template-columns: repeat(3, minmax(110px, auto));
         gap: 10px;
+    }
+
+    .profile-logout {
+        display: flex;
+        margin-left: auto;
     }
 
     .profile-details p {
@@ -164,6 +172,21 @@
 
     .order-card {
         margin: 12px 0;
+    }
+
+    .order-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 12px;
+    }
+
+    .order-card .detail-button {
+        display: flex;
+        flex: none;
+        width: fit-content;
+        margin: 0 0 0 auto;
     }
 
     .order-header {
@@ -250,6 +273,10 @@
         .profile-details {
             width: 100%;
             grid-template-columns: 1fr;
+        }
+
+        .profile-logout {
+            align-self: flex-end;
         }
     }
 </style>

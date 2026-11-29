@@ -10,7 +10,7 @@ from urllib.parse import urlencode
 from app.database import get_db
 from app.dependencies import get_current_user, master_require, user_require
 from app.models.ticket import Ticket, TicketStatus
-from app.models.user import User
+from app.models.user import User, UserRole
 from app.models.resolution import Resolution
 from app.schemas.ticket import TicketCreate, TicketResponse, TicketUpdate, ValidationError
 from app.routers import templates
@@ -25,7 +25,7 @@ async def ticket_health_check():
 @router.get("/")
 async def tickets(request: Request, 
                   db: Session = Depends(get_db),
-                  current_user: User = Depends(get_current_user)):
+                  current_user: User = Depends(master_require)):
     all_tickets = db.scalars(select(Ticket).where(Ticket.status == TicketStatus.OPEN)).all()
     return templates.TemplateResponse(
         request=request,
@@ -100,10 +100,20 @@ async def master_tickets(
 async def ticket_detail(
     request: Request, 
     db: Session = Depends(get_db),
-    current_user: User = Depends(master_require),
+    current_user: User = Depends(get_current_user),
     ticket_id: int = Path(...)
     ):
     ticket = db.get(Ticket, ticket_id)
+    if (
+        ticket
+        and current_user.role != UserRole.MASTER
+        and ticket.author_id != current_user.id
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Access forbidden for this ticket"
+        )
+
     return templates.TemplateResponse(
         request=request,
         name="ticket_detail.html",
@@ -129,7 +139,7 @@ async def ticket_assign(
         params = urlencode({"error": "Ticket already has master"})
         return RedirectResponse(url=f"/tickets/?{params}", status_code=303)
     ticket.support_id = current_user.id
-    old_status = ticket.status.label
+    old_status = ticket.status.value
     ticket.status = TicketStatus.IN_PROGRESS
     db.commit()
     db.refresh(ticket)
@@ -140,7 +150,7 @@ async def ticket_assign(
             ticket_id=ticket.id,
             subject=ticket.subject,
             old_status=old_status,
-            new_status=ticket.status.label,
+            new_status=ticket.status.value,
     )
     
     return RedirectResponse(url="/tickets/in_progress", status_code=303)

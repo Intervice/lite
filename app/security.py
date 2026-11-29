@@ -4,7 +4,7 @@ import jwt
 
 SECRET_KEY = "secret_key123123123asd23eawda23edwdsq34a5%#$#5$Rsefdssa"
 ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE = 60
+ACCESS_TOKEN_EXPIRE = 60 * 720 # 1 week
 
 def hash_password(raw_password: str):
     hashed_bytes = bcrypt.hashpw(raw_password.encode('utf-8'), bcrypt.gensalt())

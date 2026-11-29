@@ -17,15 +17,19 @@
             {% endif %}
         {% elif ticket.status == "in_progress" %}
             <h3 style="width:auto;">Master: {{ticket.support.username if ticket.support else "Not assigned"}}</h3>
+            {% if current_user.role == "master" %}
             <form action="/tickets/{{ticket.id}}/close" method="POST" style="width:100%; max-width:none; margin-top:18px; padding:20px;">
                 <label for="solution_text">Resolution report</label>
                 <textarea id="solution_text" name="solution_text" placeholder="Describe the repair and the result" required></textarea>
                 <button type="submit">Finish resolution</button>
             </form>
+            {% endif %}
         {% elif ticket.status == "open" %}
+            {% if current_user.role == "master" %}
             <form action="/tickets/{{ticket.id}}/assign" method="POST" style="width:auto; margin-top:18px; padding:0; box-shadow:none; border:none; background:transparent;">
-                <button type="submit">Take to work</button>
+                <button style="background-color: rgb(8, 160, 71)" type="submit">Take to work</button>
             </form>
+            {% endif %}
         {% else %}
             <p>Status error</p>
         {% endif %}
