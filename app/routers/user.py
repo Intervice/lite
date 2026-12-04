@@ -7,7 +7,8 @@ from urllib.parse import urlencode, quote
 from app.database import get_db
 from app.models.user import User, UserRole 
 from app.models.ticket import Ticket, TicketStatus
-from app.security import hash_password, check_password, create_token, decode_token
+from app.security import (ACCESS_TOKEN_EXPIRE, hash_password, check_password, 
+                          create_token, decode_token)
 from app.routers import templates
 from app.dependencies import (get_current_user, user_require, admin_require, 
                               master_require, guest_require)
@@ -92,7 +93,7 @@ async def login_user(
         key="access_token",
         value=token,
         httponly=True,
-        max_age=60 * 5
+        max_age=int(ACCESS_TOKEN_EXPIRE.total_seconds()),
     )
     return response
 
