@@ -87,7 +87,7 @@ async def login_user(
     
     token = create_token(user.id)
     params = urlencode({"notification": "Successfully logged in"})
-    response = RedirectResponse(url=f"/tickets?{params}", status_code=303)
+    response = RedirectResponse(url=f"/user/profile?{params}", status_code=303)
     response.set_cookie(
         key="access_token",
         value=token,
@@ -147,7 +147,9 @@ async def user_admin_panel_change(
 async def user_profile_page(
     request: Request,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(get_current_user),
+    error: str | None = Query(None),
+    notification: str | None = Query(None),
 ):
     active_tickets = db.scalars(
         select(Ticket)
@@ -173,6 +175,8 @@ async def user_profile_page(
         context={
             "current_user": current_user,
             "active_tickets": active_tickets,
-            "finished_tickets": finished_tickets
+            "finished_tickets": finished_tickets,
+            "error": error,
+            "notification": notification
         }
     )

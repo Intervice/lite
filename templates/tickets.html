@@ -14,7 +14,7 @@
     </div>
     {% endfor %}
     {% if tickets_finished %}
-        <h2>Tickets finished: </h2><br>
+        <h2>Tickets finished:</h2>
         {% for ticket in tickets_finished %}
         <div class="ticket">
             <h3>{{ ticket.subject }}. <small>Author: {{ ticket.author.username }}</small></h3>

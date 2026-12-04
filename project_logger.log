@@ -1,0 +1,267 @@
+2026-12-04 20:19:24,037 - INFO | dispatcher.py - Start polling
+2026-12-04 20:19:24,087 - INFO | dispatcher.py - Run polling for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:20:17,257 - INFO | dispatcher.py - Start polling
+2026-12-04 20:20:17,304 - INFO | dispatcher.py - Run polling for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:22:19,578 - INFO | dispatcher.py - Start polling
+2026-12-04 20:22:19,626 - INFO | dispatcher.py - Run polling for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:23:05,289 - INFO | dispatcher.py - Polling stopped
+2026-12-04 20:23:05,291 - ERROR | dispatcher.py - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-12-04 20:23:05,291 - WARNING | dispatcher.py - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8634702881)
+2026-12-04 20:23:05,555 - INFO | dispatcher.py - Polling stopped for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:23:38,273 - INFO | dispatcher.py - Start polling
+2026-12-04 20:23:38,328 - INFO | dispatcher.py - Run polling for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:24:48,398 - INFO | dispatcher.py - Update id=120456435 is handled. Duration 292 ms by bot id=8634702881
+2026-12-04 20:25:03,066 - INFO | dispatcher.py - Polling stopped
+2026-12-04 20:25:03,070 - ERROR | dispatcher.py - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-12-04 20:25:03,072 - WARNING | dispatcher.py - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8634702881)
+2026-12-04 20:25:03,330 - INFO | dispatcher.py - Polling stopped for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:25:12,123 - INFO | dispatcher.py - Start polling
+2026-12-04 20:25:12,175 - INFO | dispatcher.py - Run polling for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:26:28,020 - INFO | dispatcher.py - Polling stopped
+2026-12-04 20:26:28,022 - ERROR | dispatcher.py - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-12-04 20:26:28,023 - WARNING | dispatcher.py - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8634702881)
+2026-12-04 20:26:28,287 - INFO | dispatcher.py - Polling stopped for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:26:49,704 - INFO | dispatcher.py - Start polling
+2026-12-04 20:26:49,752 - INFO | dispatcher.py - Run polling for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:28:57,055 - INFO | dispatcher.py - Start polling
+2026-12-04 20:28:57,104 - INFO | dispatcher.py - Run polling for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:30:00,979 - INFO | dispatcher.py - Polling stopped
+2026-12-04 20:30:00,980 - ERROR | dispatcher.py - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-12-04 20:30:00,980 - WARNING | dispatcher.py - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8634702881)
+2026-12-04 20:30:01,244 - INFO | dispatcher.py - Polling stopped for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:30:20,954 - INFO | dispatcher.py - Start polling
+2026-12-04 20:30:21,010 - INFO | dispatcher.py - Run polling for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:30:31,122 - INFO | dispatcher.py - Polling stopped
+2026-12-04 20:30:31,124 - ERROR | dispatcher.py - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-12-04 20:30:31,125 - WARNING | dispatcher.py - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8634702881)
+2026-12-04 20:30:31,388 - INFO | dispatcher.py - Polling stopped for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:30:42,754 - INFO | dispatcher.py - Start polling
+2026-12-04 20:30:42,817 - INFO | dispatcher.py - Run polling for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:33:44,688 - INFO | dispatcher.py - Polling stopped
+2026-12-04 20:33:44,692 - ERROR | dispatcher.py - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-12-04 20:33:44,694 - WARNING | dispatcher.py - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8634702881)
+2026-12-04 20:33:44,967 - INFO | dispatcher.py - Polling stopped for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:33:59,544 - INFO | dispatcher.py - Start polling
+2026-12-04 20:33:59,591 - INFO | dispatcher.py - Run polling for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:34:43,234 - INFO | dispatcher.py - Polling stopped
+2026-12-04 20:34:43,235 - ERROR | dispatcher.py - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-12-04 20:34:43,235 - WARNING | dispatcher.py - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8634702881)
+2026-12-04 20:34:43,501 - INFO | dispatcher.py - Polling stopped for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:39:22,346 - INFO | dispatcher.py - Start polling
+2026-12-04 20:39:22,396 - INFO | dispatcher.py - Run polling for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:43:19,132 - INFO | dispatcher.py - Polling stopped
+2026-12-04 20:43:19,133 - ERROR | dispatcher.py - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-12-04 20:43:19,134 - WARNING | dispatcher.py - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8634702881)
+2026-12-04 20:43:19,397 - INFO | dispatcher.py - Polling stopped for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:43:55,661 - INFO | dispatcher.py - Start polling
+2026-12-04 20:43:55,708 - INFO | dispatcher.py - Run polling for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:44:28,070 - INFO | dispatcher.py - Polling stopped
+2026-12-04 20:44:28,072 - ERROR | dispatcher.py - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-12-04 20:44:28,072 - WARNING | dispatcher.py - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8634702881)
+2026-12-04 20:44:28,335 - INFO | dispatcher.py - Polling stopped for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:45:28,787 - INFO | dispatcher.py - Start polling
+2026-12-04 20:45:28,836 - INFO | dispatcher.py - Run polling for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'
+2026-12-04 20:49:03,050 - INFO | dispatcher.py - Update id=120456436 is not handled. Duration 9 ms by bot id=8634702881
+2026-12-04 20:49:03,051 - ERROR | dispatcher.py - Cause exception while process update id=120456436 by bot id=8634702881
+IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: users.telegram_id
+[SQL: UPDATE users SET telegram_id=?, telegram_username=?, updated_at=? WHERE users.id = ?]
+[parameters: (8158714321, 'andriikotsaba', '2026-12-04 20:49:03.049630', 3)]
+(Background on this error at: https://sqlalche.me/e/21/gkpj)
+Traceback (most recent call last):
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: UNIQUE constraint failed: users.telegram_id
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\aiogram\dispatcher\middlewares\error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\aiogram\dispatcher\middlewares\user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\aiogram\fsm\middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\aiogram\dispatcher\router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\aiogram\dispatcher\router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\aiogram\dispatcher\router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\aiogram\dispatcher\router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\aiogram\dispatcher\router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\aiogram\dispatcher\router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "D:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\app\tg_service\telegram_notify.py", line 31, in handle_start
+    response_text = consume_telegram_link(
+        db,
+    ...<2 lines>...
+        message.from_user.username,
+    )
+  File "D:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\app\tg_service\telegram_link.py", line 38, in consume_telegram_link
+    db.commit()
+    ~~~~~~~~~^^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2177, in commit
+    trans.commit(_to_root=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>", line 2, in commit
+    return target(fn, self, _to_root=_to_root)
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1412, in commit
+    self._prepare_impl()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>", line 2, in _prepare_impl
+    return target(fn, self)
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1386, in _prepare_impl
+    self.session.flush()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4626, in flush
+    self._flush(objects)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>", line 2, in _flush
+    return target(fn, self, objects=objects)
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4769, in _flush
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4730, in _flush
+    flush_context.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 467, in execute
+    rec.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 643, in execute
+    util.preloaded.orm_persistence._save_obj(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.mapper,
+        ^^^^^^^^^^^^
+        uow.states_for_mapper_hierarchy(self.mapper, False, False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        uow,
+        ^^^^
+    )
+    ^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 84, in _save_obj
+    _emit_update_statements(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        base_mapper,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        update,
+        ^^^^^^^
+    )
+    ^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 929, in _emit_update_statements
+    c = connection.execute(
+        statement, multiparams, execution_options=execution_options
+    )
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "d:\programs\projvscode\goitnew\web\fastapi_part\les48_project\lite\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: users.telegram_id
+[SQL: UPDATE users SET telegram_id=?, telegram_username=?, updated_at=? WHERE users.id = ?]
+[parameters: (8158714321, 'andriikotsaba', '2026-12-04 20:49:03.049630', 3)]
+(Background on this error at: https://sqlalche.me/e/21/gkpj)
+2026-12-04 20:49:27,296 - INFO | dispatcher.py - Polling stopped
+2026-12-04 20:49:27,297 - ERROR | dispatcher.py - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-12-04 20:49:27,298 - WARNING | dispatcher.py - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8634702881)
+2026-12-04 20:49:27,562 - INFO | dispatcher.py - Polling stopped for bot @kgfjklfkgf_bot id=8634702881 - 'jgfdgkfdgd'

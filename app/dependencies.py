@@ -67,5 +67,5 @@ def guest_require(
     
     user = db.get(User, user_id)
     if user:
-        raise HTTPException(status_code=303, headers={"Location": "/"})
+        raise HTTPException(status_code=303, headers={"Location": "/user/profile/"})
 

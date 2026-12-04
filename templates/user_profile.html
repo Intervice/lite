@@ -5,13 +5,27 @@
 {% block content %}
 <div class="container profile-page">
     <section class="profile-card">
-        <div>
-            <p class="profile-eyebrow">User profile</p>
-            <h1 style="width:auto; margin:0 0 8px;">{{ current_user.username }}</h1>
+        <div class="profile-identity">
+            <div class="profile-name">
+                <p class="profile-eyebrow">User profile</p>
+                <h1 style="width:auto; margin:0 0 8px;">{{ current_user.username }}</h1>
+            </div>
+            <div id="telegram-box" data-user-id="{{ current_user.id }}">
+            {% if current_user.telegram_id %}
+                <p>
+                Telegram підключено:
+                <strong>@{{ current_user.telegram_username or current_user.telegram_id }}</strong>
+                </p>
+            {% else %}
+                <button id="link-telegram-btn" class="telegram-connect-button" type="button">
+                    <img src="/static/img/tg_logo.webp" alt="" aria-hidden="true">
+                    <span>Connect Telegram</span>
+                </button>
+                <p id="telegram-status"></p>
+            {% endif %}
+            </div>
         </div>
-        <!-- <div class="profile-details">
-            <p><span>Member since</span><strong>{{ current_user.created_at.strftime("%d.%m.%Y") }}</strong></p>
-        </div> -->
+
         <form class="profile-logout" action="/user/logout" method="POST">
             <button type="submit">Log out</button>
         </form>
@@ -77,6 +91,48 @@
         {% endif %}
     </section>
 </div>
+    
+<script>
+document.addEventListener("visibilitychange", () => {
+if (document.visibilityState === "visible" && btn?.disabled) {
+    window.location.reload();
+}});
+const box = document.getElementById("telegram-box");
+const btn = document.getElementById("link-telegram-btn");
+const statusEl = document.getElementById("telegram-status");
+
+if (btn) {
+    btn.addEventListener("click", async () => {
+    const userId = box.dataset.userId;
+    const telegramWindow = window.open("about:blank", "_blank");
+    btn.disabled = true;
+    statusEl.textContent = "Генеруємо посилання...";
+
+    try {
+        const res = await fetch(`/users/${userId}/telegram-link`, {
+        method: "POST",
+        });
+
+        if (!res.ok) {
+        throw new Error("Не вдалося створити посилання");
+        }
+
+        const data = await res.json();
+
+        if (telegramWindow) {
+            telegramWindow.location.href = data.url;
+        } else {
+            window.location.assign(data.url);
+        }
+        statusEl.textContent = "Натисніть «Start» у Telegram. Сторінка оновить статус автоматично.";
+    } catch (err) {
+        telegramWindow?.close();
+        statusEl.textContent = err.message;
+        btn.disabled = false;
+        }
+    });
+}
+</script>
 
 <style>
     .profile-page {
@@ -96,6 +152,18 @@
         border-left: 6px solid var(--accent);
         border-radius: 14px;
         box-shadow: 0 10px 28px rgba(16, 32, 32, 0.08);
+    }
+
+    .profile-identity {
+        display: flex;
+        align-items: stretch;
+        gap: 24px;
+    }
+
+    .profile-name {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
     }
 
     .profile-eyebrow {
@@ -120,6 +188,45 @@
     .profile-logout {
         display: flex;
         margin-left: auto;
+    }
+
+    .telegram-connect-button {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 10px 20px;
+        color: #fff;
+        background: #229ed9;
+        border: 0;
+        border-radius: 9px;
+    }
+
+    #telegram-box {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    #telegram-status:empty {
+        display: none;
+    }
+
+    #telegram-status {
+        margin: 6px 0 0;
+        font-size: 0.8rem;
+    }
+
+    .telegram-connect-button:hover {
+        background: #168ac4;
+    }
+
+    .telegram-connect-button img {
+        display: block;
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
     }
 
     .profile-details p {
@@ -268,6 +375,22 @@
         .order-header {
             align-items: flex-start;
             flex-direction: column;
+        }
+
+        .profile-identity {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        #telegram-box,
+        .telegram-connect-button {
+            width: 100%;
+        }
+
+        .telegram-connect-button {
+            flex: initial;
+            min-height: 48px;
         }
 
         .profile-details {

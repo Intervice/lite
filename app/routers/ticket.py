@@ -70,7 +70,7 @@ async def create_ticket(
     db.add(new_ticket)
     db.commit()
     
-    return RedirectResponse(url="/tickets/", status_code=303)
+    return RedirectResponse(url="/user/profile/", status_code=303)
 
 @router.get("/in_progress")
 async def master_tickets(
@@ -170,7 +170,7 @@ async def finish_ticket(
         return RedirectResponse(url=f"/tickets/in_progress?{params}", status_code=303)
     resolution = Resolution(solution_text=solution_text, ticket_id=ticket_id)
     db.add(resolution)
-    old_status = ticket.status.label
+    old_status = ticket.status.value
     ticket.status = TicketStatus.CLOSED
     db.commit()
     db.refresh(ticket)
@@ -182,8 +182,8 @@ async def finish_ticket(
             ticket_id=ticket.id,
             subject=ticket.subject,
             old_status=old_status,
-            new_status=ticket.status.label,
+            new_status=ticket.status.value,
         )
     
     params = urlencode({"notification": "Ticket finished!"})
-    return RedirectResponse(url=f"/tickets/is_progress?{params}", status_code=303)
+    return RedirectResponse(url=f"/tickets/in_progress?{params}", status_code=303)

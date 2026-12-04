@@ -1,4 +1,7 @@
 import logging
+from dotenv import load_dotenv
+
+load_dotenv()
 from fastapi import FastAPI, Depends, Request, status, Form, File, UploadFile, Request, HTTPException
 from fastapi.responses import RedirectResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -6,12 +9,18 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 from urllib.parse import quote
+from contextlib import asynccontextmanager
+import asyncio
 
-from app.routers import ticket, user, templates
+from app.routers import ticket, user, telegram_token, templates
 from app.database import init_db, SessionLocal, select
 from app.security import hash_password
 from app.models.user import User, UserRole
 from app.dependencies import get_any_user
+from app.models.telegram_token import TelegramLinkToken
+from app.models.ticket import Ticket, TicketStatus
+from app.models.resolution import Resolution
+from app.tg_service.telegram_notify import start_bot
 
 logging.basicConfig(
         level=logging.INFO,
@@ -22,7 +31,7 @@ logging.basicConfig(
         ]
     )
 
-init_db()
+
 
 def create_default_admin():
     with SessionLocal() as db:
@@ -35,14 +44,29 @@ def create_default_admin():
             )
             db.add(admin)
             db.commit()
-create_default_admin()
 
-app = FastAPI()
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    await init_db()
+    create_default_admin()
+    bot_task = asyncio.create_task(start_bot())
+    try:
+        yield
+    finally:
+        bot_task.cancel()
+        try:
+            await bot_task
+        except asyncio.CancelledError:
+            pass
+        
+app = FastAPI(lifespan=lifespan)
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 app.include_router(ticket.router)
 app.include_router(user.router)
+app.include_router(telegram_token.router)
 
 @app.exception_handler(HTTPException)
 async def handle_http_exception(request: Request, exc: HTTPException):
@@ -51,6 +75,10 @@ async def handle_http_exception(request: Request, exc: HTTPException):
         response = RedirectResponse(f"/user/login?error={error}", status_code=303)
         response.delete_cookie("access_token")
         return response
+    elif exc.status_code == 303:
+        location = exc.headers.get("Location") if exc.headers else None
+        if location:
+            return RedirectResponse(location, status_code=303)
     elif exc.status_code == 403:
         return templates.TemplateResponse(
             request=request,
@@ -78,6 +106,7 @@ async def main_page(
             "current_user": current_user
         }
     )
+
 
 """
 Крок 1. Моделі бази даних (3 таблиці)

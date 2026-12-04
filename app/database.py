@@ -1,7 +1,8 @@
 from sqlalchemy import select, create_engine
 from sqlalchemy.orm import sessionmaker, DeclarativeBase, Session
+import os
 
-SQLALCHEMY_URL = "sqlite:///project.db"
+SQLALCHEMY_URL = os.getenv("DB_PATH", "sqlite:///project.db")
 engine = create_engine(SQLALCHEMY_URL, echo=False, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
@@ -15,8 +16,8 @@ def get_db():
     finally:
         db.close()
         
-def init_db():
-    from app.models import user, ticket, resolution 
+async def init_db():
+    from app.models import user, ticket, resolution, telegram_token
     
     Base.metadata.create_all(bind=engine)
   
